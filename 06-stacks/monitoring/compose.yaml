@@ -3,6 +3,8 @@ services:
   uptime-kuma:
     image: louislam/uptime-kuma:2.5.1
     restart: unless-stopped
+    env_file:
+      - .env
     volumes:
       - /srv/data/uptime-kuma:/app/data
     mem_limit: 256m
@@ -13,9 +15,9 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
-      - "traefik.http.routers.status.rule=Host(`status.example.com`)"
-      - "traefik.http.routers.status.entrypoints=tailnet"
-      - "traefik.http.routers.status.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.status.rule=Host(`${TS_FQDN}`)"
+      - "traefik.http.routers.status.entrypoints=tailnet_status"
+      - "traefik.http.routers.status.tls.certresolver=tailscale"
       - "traefik.http.services.status.loadbalancer.server.port=3001"
 
 networks:

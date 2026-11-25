@@ -6,7 +6,7 @@ services:
     env_file:
       - .env
     environment:
-      DOMAIN: "https://${VAULT_DOMAIN:?Set VAULT_DOMAIN}"
+      DOMAIN: "https://${TS_FQDN:?Set TS_FQDN}:8443"
       SIGNUPS_ALLOWED: "false"
     volumes:
       - /srv/data/vaultwarden:/data
@@ -18,9 +18,9 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
-      - "traefik.http.routers.vault.rule=Host(`vault.example.com`)"
+      - "traefik.http.routers.vault.rule=Host(`${TS_FQDN}`)"
       - "traefik.http.routers.vault.entrypoints=tailnet"
-      - "traefik.http.routers.vault.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.vault.tls.certresolver=tailscale"
       - "traefik.http.routers.vault.middlewares=sec-headers@file"
       - "traefik.http.services.vault.loadbalancer.server.port=80"
 

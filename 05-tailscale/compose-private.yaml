@@ -1,5 +1,5 @@
-# Bind a dedicated Traefik private entrypoint strictly to the
-# host Tailscale IPv4 address (set TAILSCALE_IP in .env).
+# Bind Traefik private entrypoints strictly to TAILSCALE_IP and
+# mount tailscaled.sock so Traefik fetches *.ts.net TLS certs.
 services:
   traefik:
     image: traefik:v3.7.19
@@ -11,8 +11,13 @@ services:
       - "80:80"
       - "443:443"
       - "${TAILSCALE_IP:?Set TAILSCALE_IP}:8443:8443"
+      - "${TAILSCALE_IP:?Set TAILSCALE_IP}:9443:9443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - type: bind
+        source: /var/run/tailscale/tailscaled.sock
+        target: /var/run/tailscale/tailscaled.sock
+        read_only: true
       - ./traefik.yaml:/etc/traefik/traefik.yaml:ro
       - ./dynamic:/etc/traefik/dynamic:ro
       - /srv/data/traefik/acme.json:/acme/acme.json
