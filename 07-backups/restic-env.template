@@ -1,4 +1,4 @@
-# Store as /etc/restic/restic.env with chmod 600 (root:root)
+# Copy to /etc/restic/restic.env and run chmod 600 (root:root)
 RESTIC_REPOSITORY=s3:https://s3.us-west-000.backblazeb2.com/your-bucket
 RESTIC_PASSWORD=replace-with-32-char-random-passphrase
 AWS_ACCESS_KEY_ID=replace-with-key-id

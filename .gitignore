@@ -1,8 +1,7 @@
-# Local environment secrets (keep *.env.example templates tracked)
+# Local environment secrets (copy env.template to .env; never commit .env)
 .env
+.env.*
 *.env
-!.env.example
-!*.env.example
 
 # TLS state, keys, and database dumps
 acme.json
