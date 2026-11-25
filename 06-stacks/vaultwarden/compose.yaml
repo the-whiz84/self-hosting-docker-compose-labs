@@ -1,0 +1,29 @@
+# Optional Reference Stack B: Private Tailnet-Only App
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.5
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DOMAIN: "https://${VAULT_DOMAIN:?Set VAULT_DOMAIN}"
+      SIGNUPS_ALLOWED: "false"
+    volumes:
+      - /srv/data/vaultwarden:/data
+    mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.vault.rule=Host(`vault.example.com`)"
+      - "traefik.http.routers.vault.entrypoints=tailnet"
+      - "traefik.http.routers.vault.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.vault.middlewares=sec-headers@file"
+      - "traefik.http.services.vault.loadbalancer.server.port=80"
+
+networks:
+  proxy:
+    external: true

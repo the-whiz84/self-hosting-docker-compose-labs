@@ -1,0 +1,13 @@
+http:
+  middlewares:
+    sec-headers:
+      headers:
+        stsSeconds: 31536000
+        stsIncludeSubdomains: true
+        contentTypeNosniff: true
+        frameDeny: true
+        referrerPolicy: strict-origin-when-cross-origin
+    rate-limit:
+      rateLimit:
+        average: 50
+        burst: 100

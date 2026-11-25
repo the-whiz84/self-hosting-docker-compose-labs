@@ -1,0 +1,14 @@
+services:
+  app:
+    image: traefik/whoami:v1.11
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      WHOAMI_NAME: "${APP_NAME:?Set APP_NAME in .env}"
+    ports:
+      - "127.0.0.1:8080:80"
+    mem_limit: 64m
+    security_opt:
+      - no-new-privileges:true
+    read_only: true

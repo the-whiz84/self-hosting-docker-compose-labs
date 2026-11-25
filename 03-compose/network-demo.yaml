@@ -1,0 +1,19 @@
+services:
+  frontend:
+    image: traefik/whoami:v1.11
+    restart: unless-stopped
+    networks:
+      - proxy
+      - app_internal
+
+  cache:
+    image: valkey/valkey:9.2.0-alpine
+    restart: unless-stopped
+    networks:
+      - app_internal
+
+networks:
+  proxy:
+    external: true
+  app_internal:
+    internal: true

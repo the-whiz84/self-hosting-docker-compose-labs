@@ -1,0 +1,18 @@
+{
+  "tagOwners": {
+    "tag:server": ["autogroup:admin"],
+    "tag:admin": ["autogroup:admin"]
+  },
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["tag:admin"],
+      "dst": ["tag:server:22,443,8443"]
+    },
+    {
+      "action": "accept",
+      "src": ["autogroup:member"],
+      "dst": ["tag:server:8443"]
+    }
+  ]
+}

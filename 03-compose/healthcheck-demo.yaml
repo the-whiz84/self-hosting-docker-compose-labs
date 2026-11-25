@@ -1,0 +1,17 @@
+services:
+  cache:
+    image: valkey/valkey:9.2.0-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  worker:
+    image: traefik/whoami:v1.11
+    restart: unless-stopped
+    depends_on:
+      cache:
+        condition: service_healthy

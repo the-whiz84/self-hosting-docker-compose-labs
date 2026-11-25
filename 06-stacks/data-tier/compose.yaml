@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: "${PG_USER:?Set PG_USER}"
+      POSTGRES_PASSWORD: "${PG_PASS:?Set PG_PASS}"
+      POSTGRES_DB: "${PG_DB:?Set PG_DB}"
+    # PostgreSQL 18+ mounts /var/lib/postgresql (NOT .../data).
+    volumes:
+      - /srv/data/postgres:/var/lib/postgresql
+    shm_size: 128m
+    stop_grace_period: 30s
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - data_internal
+
+  valkey:
+    image: valkey/valkey:9.2.0-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--save", "60", "1"]
+    volumes:
+      - /srv/data/valkey:/data
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - data_internal
+
+networks:
+  data_internal:
+    internal: true

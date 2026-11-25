@@ -1,0 +1,24 @@
+# Bind a dedicated Traefik private entrypoint strictly to the
+# host Tailscale IPv4 address (set TAILSCALE_IP in .env).
+services:
+  traefik:
+    image: traefik:v3.7.19
+    container_name: traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "80:80"
+      - "443:443"
+      - "${TAILSCALE_IP:?Set TAILSCALE_IP}:8443:8443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yaml:/etc/traefik/traefik.yaml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - /srv/data/traefik/acme.json:/acme/acme.json
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

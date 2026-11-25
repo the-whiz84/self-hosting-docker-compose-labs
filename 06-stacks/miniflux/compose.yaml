@@ -1,0 +1,57 @@
+# Optional Reference Stack A: Public Web App + PostgreSQL 18.7
+services:
+  db:
+    image: postgres:18.7-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: "${MINIFLUX_DB_PASS:?Set DB pass}"
+      POSTGRES_DB: miniflux
+    volumes:
+      - /srv/data/miniflux-pg:/var/lib/postgresql
+    stop_grace_period: 30s
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U miniflux -d miniflux"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - miniflux_internal
+
+  miniflux:
+    image: miniflux/miniflux:2.3.5
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "${MINIFLUX_DB_URL:?Set MINIFLUX_DB_URL}"
+      RUN_MIGRATIONS: "1"
+      CREATE_ADMIN: "1"
+      ADMIN_USERNAME: "${MINIFLUX_ADMIN:?Set admin user}"
+      ADMIN_PASSWORD: "${MINIFLUX_PASS:?Set admin pass}"
+    mem_limit: 128m
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - proxy
+      - miniflux_internal
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.feeds.rule=Host(`feeds.example.com`)"
+      - "traefik.http.routers.feeds.entrypoints=websecure"
+      - "traefik.http.routers.feeds.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.feeds.middlewares=sec-headers@file"
+      - "traefik.http.services.feeds.loadbalancer.server.port=8080"
+
+networks:
+  proxy:
+    external: true
+  miniflux_internal:
+    internal: true

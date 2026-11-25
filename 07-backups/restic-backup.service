@@ -1,0 +1,11 @@
+[Unit]
+Description=Encrypted Restic backup for self-hosted stacks
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/restic/restic.env
+ExecStart=/usr/local/bin/restic-backup.sh
+Nice=10
+IOSchedulingClass=best-effort
