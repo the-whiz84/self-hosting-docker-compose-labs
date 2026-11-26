@@ -28,6 +28,7 @@ sudo apt-get install -y \
   docker-buildx-plugin \
   docker-compose-plugin
 
-sudo usermod -aG docker "${USER}"
+TARGET_USER="${SUDO_USER:-$USER}"
+sudo usermod -aG docker "$TARGET_USER"
 docker --version
 docker compose version

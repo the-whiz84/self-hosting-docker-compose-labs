@@ -1,7 +1,7 @@
 # Optional Reference Stack C: Tailnet-Only Uptime Monitoring
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:2.5.1
+    image: louislam/uptime-kuma:2.5.1-rootless
     restart: unless-stopped
     env_file:
       - .env

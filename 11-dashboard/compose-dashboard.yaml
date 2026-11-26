@@ -1,0 +1,13 @@
+# Optional Chapter 11 override in /srv/stacks/traefik:
+#   docker compose -f compose.yaml -f compose-private.yaml \
+#     -f compose-dashboard.yaml up -d
+services:
+  traefik:
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.traefik-dash.entrypoints: tailnet_status
+      traefik.http.routers.traefik-dash.tls.certresolver: tailscale
+      traefik.http.routers.traefik-dash.middlewares: sec-headers@file
+      traefik.http.routers.traefik-dash.service: api@internal
+      traefik.http.routers.traefik-dash.rule: >-
+        Host(`${TS_FQDN:?Set TS_FQDN}`) && PathPrefix(`/traefik`)

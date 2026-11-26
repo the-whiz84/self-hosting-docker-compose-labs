@@ -8,7 +8,8 @@ services:
       POSTGRES_USER: "${PG_USER:?Set PG_USER}"
       POSTGRES_PASSWORD: "${PG_PASS:?Set PG_PASS}"
       POSTGRES_DB: "${PG_DB:?Set PG_DB}"
-    # PostgreSQL 18+ mounts /var/lib/postgresql (NOT .../data).
+    # PG 18+ mounts /var/lib/postgresql (NOT .../data). Keep host
+    # mount dir chmod 755 (or chown 70:70) so uid 70 can traverse.
     volumes:
       - /srv/data/postgres:/var/lib/postgresql
     shm_size: 128m

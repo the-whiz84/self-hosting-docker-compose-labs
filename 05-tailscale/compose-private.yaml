@@ -1,29 +1,22 @@
-# Bind Traefik private entrypoints strictly to TAILSCALE_IP and
-# mount tailscaled.sock so Traefik fetches *.ts.net TLS certs.
+# Override for the Chapter 4 stack in /srv/stacks/traefik:
+#   docker compose -f compose.yaml -f compose-private.yaml up -d
+# Binds private entrypoints strictly to TAILSCALE_IP, mounts
+# tailscaled.sock for *.ts.net certs, and adds a tailnet-only
+# whoami router on :8443 to prove the split.
 services:
   traefik:
-    image: traefik:v3.7.19
-    container_name: traefik
-    restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
     ports:
-      - "80:80"
-      - "443:443"
       - "${TAILSCALE_IP:?Set TAILSCALE_IP}:8443:8443"
       - "${TAILSCALE_IP:?Set TAILSCALE_IP}:9443:9443"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
       - type: bind
         source: /var/run/tailscale/tailscaled.sock
         target: /var/run/tailscale/tailscaled.sock
         read_only: true
-      - ./traefik.yaml:/etc/traefik/traefik.yaml:ro
-      - ./dynamic:/etc/traefik/dynamic:ro
-      - /srv/data/traefik/acme.json:/acme/acme.json
-    networks:
-      - proxy
 
-networks:
-  proxy:
-    external: true
+  whoami:
+    labels:
+      - "traefik.http.routers.whoami-ts.rule=Host(`${TS_FQDN}`)"
+      - "traefik.http.routers.whoami-ts.entrypoints=tailnet"
+      - "traefik.http.routers.whoami-ts.tls.certresolver=tailscale"
+      - "traefik.http.routers.whoami-ts.middlewares=sec-headers@file"

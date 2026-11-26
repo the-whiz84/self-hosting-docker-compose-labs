@@ -6,8 +6,9 @@ set -euo pipefail
 curl -fsSL https://tailscale.com/install.sh | sh
 
 echo "=== Join tailnet as tagged server (key expiry disabled) ==="
+# Optional: add --hostname=<name> to set the MagicDNS host name.
 sudo tailscale up --advertise-tags=tag:server
 
 echo "=== Verify Tailscale IPv4 and MagicDNS (*.ts.net) FQDN ==="
 tailscale ip -4
-tailscale status --self
+tailscale status --peers=false

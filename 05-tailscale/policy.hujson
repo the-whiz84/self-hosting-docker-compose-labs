@@ -3,16 +3,42 @@
     "tag:server": ["autogroup:admin"],
     "tag:admin": ["autogroup:admin"]
   },
-  "acls": [
+  "grants": [
+    // Keep personal untagged devices reachable (never matches tags).
     {
-      "action": "accept",
+      "src": ["autogroup:member"],
+      "dst": ["autogroup:self"],
+      "ip": ["*"]
+    },
+    // Admin workstations: SSH + HTTPS to tagged servers.
+    {
       "src": ["tag:admin"],
-      "dst": ["tag:server:22,443,8443,9443"]
+      "dst": ["tag:server"],
+      "ip": ["tcp:22", "tcp:443", "tcp:8443", "tcp:9443"]
+    },
+    // Normal members: private apps (:8443, :9443) only, no SSH.
+    {
+      "src": ["autogroup:member"],
+      "dst": ["tag:server"],
+      "ip": ["tcp:8443", "tcp:9443"]
+    }
+  ],
+  "tests": [
+    {
+      "src": "tag:admin",
+      "proto": "tcp",
+      "accept": [
+        "tag:server:22",
+        "tag:server:443",
+        "tag:server:8443",
+        "tag:server:9443"
+      ]
     },
     {
-      "action": "accept",
-      "src": ["autogroup:member"],
-      "dst": ["tag:server:8443,9443"]
+      "src": "ops@example.com",
+      "proto": "tcp",
+      "accept": ["tag:server:8443", "tag:server:9443"],
+      "deny": ["tag:server:22"]
     }
   ]
 }

@@ -13,4 +13,4 @@ echo "=== Wildcard Test (whoami.$DOMAIN) ==="
 dig +short A "whoami.$DOMAIN"
 
 echo "=== Local Resolver Status ==="
-resolvectl status | head -n 20
+resolvectl status | sed -n '1,20p'

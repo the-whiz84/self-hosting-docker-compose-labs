@@ -9,6 +9,7 @@ services:
       POSTGRES_USER: miniflux
       POSTGRES_PASSWORD: "${MINIFLUX_DB_PASS:?Set DB pass}"
       POSTGRES_DB: miniflux
+    # Host dir needs chmod 755 (or chown 70:70) for PG 18 uid 70.
     volumes:
       - /srv/data/miniflux-pg:/var/lib/postgresql
     stop_grace_period: 30s

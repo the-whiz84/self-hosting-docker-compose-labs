@@ -6,6 +6,8 @@ After=network-online.target
 [Service]
 Type=oneshot
 EnvironmentFile=/etc/restic/restic.env
+CacheDirectory=restic
+Environment=RESTIC_CACHE_DIR=/var/cache/restic
 ExecStart=/usr/local/bin/restic-backup.sh
 Nice=10
 IOSchedulingClass=best-effort

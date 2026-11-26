@@ -1,0 +1,50 @@
+# Optional Chapter 11 static config for /srv/stacks/traefik/traefik.yaml
+# Adds api.basePath=/traefik so api@internal coexists cleanly on :9443
+# alongside Uptime Kuma without colliding with /dashboard or /api.
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+api:
+  dashboard: true
+  insecure: false
+  basePath: /traefik
+  disableDashboardAd: true
+
+log:
+  level: INFO
+  format: json
+
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    address: ":443"
+  tailnet:
+    address: ":8443"
+  tailnet_status:
+    address: ":9443"
+
+providers:
+  docker:
+    exposedByDefault: false
+    network: proxy
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: ops@example.com
+      storage: /acme/acme.json
+      httpChallenge:
+        entryPoint: web
+  tailscale:
+    tailscale: {}
