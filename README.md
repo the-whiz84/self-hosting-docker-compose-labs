@@ -66,6 +66,13 @@ Chapters 5 through 11 isolate SSH and private web apps on a Tailscale WireGuard 
 | Optional Reference App C (Ch 6.4) | Uptime Kuma `v2.5.1` (`louislam/uptime-kuma:2.5.1-rootless`) | https://github.com/louislam/uptime-kuma/wiki |
 | Optional Container & Log UI (Ch 11) | Dozzle `v11.5.0` (`amir20/dozzle:v11.5.0`) | https://dozzle.dev/ |
 | Diagnostic Test Service (Ch 4) | Traefik `whoami` (`traefik/whoami:v1.11`) | https://github.com/traefik/whoami |
+| SQLite CLI (Ubuntu APT) | `sqlite3` `3.46.1` | 2026-11-26 |
+| Ubuntu APT Restic (avoided) | `restic` `0.18.1` | 2026-11-26 |
+| Valkey Patch Upgrade Target | `valkey/valkey:9.2.1-alpine` | 2026-11-26 |
+| Docker Socket Proxy (optional) | `Tecnativa/docker-socket-proxy` `v0.6.0` | 2026-11-26 |
+| Portainer CE (comparison) | `2.45.4` LTS | 2026-11-26 |
+| Arcane (comparison) | `v3.1.1` | 2026-11-26 |
+| Dockge (comparison) | `1.5.0` | 2026-11-26 |
 
 ## Chapter lab directories
 
