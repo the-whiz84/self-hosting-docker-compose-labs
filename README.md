@@ -51,7 +51,7 @@ Chapters 5 through 11 isolate SSH and private web apps on a Tailscale WireGuard 
 
 ## Pinned software versions
 
-| Component | Pinned Version | Official Docs |
+| Component | Pinned Version | Official Docs URL |
 | :-- | :-- | :-- |
 | Host OS | Ubuntu 26.04.1 LTS ("Resolute Raccoon") | https://ubuntu.com/about/release-cycle |
 | Container Engine | Docker Engine `29.10.1` | https://docs.docker.com/engine/release-notes/29/ |
@@ -66,13 +66,18 @@ Chapters 5 through 11 isolate SSH and private web apps on a Tailscale WireGuard 
 | Optional Reference App C (Ch 6.4) | Uptime Kuma `v2.5.1` (`louislam/uptime-kuma:2.5.1-rootless`) | https://github.com/louislam/uptime-kuma/wiki |
 | Optional Container & Log UI (Ch 11) | Dozzle `v11.5.0` (`amir20/dozzle:v11.5.0`) | https://dozzle.dev/ |
 | Diagnostic Test Service (Ch 4) | Traefik `whoami` (`traefik/whoami:v1.11`) | https://github.com/traefik/whoami |
-| SQLite CLI (Ubuntu APT) | `sqlite3` `3.46.1` | 2026-11-26 |
-| Ubuntu APT Restic (avoided) | `restic` `0.18.1` | 2026-11-26 |
-| Valkey Patch Upgrade Target | `valkey/valkey:9.2.1-alpine` | 2026-11-26 |
-| Docker Socket Proxy (optional) | `Tecnativa/docker-socket-proxy` `v0.6.0` | 2026-11-26 |
-| Portainer CE (comparison) | `2.45.4` LTS | 2026-11-26 |
-| Arcane (comparison) | `v3.1.1` | 2026-11-26 |
-| Dockge (comparison) | `1.5.0` | 2026-11-26 |
+
+### Secondary & Comparison Versions Referenced in Manuscript
+
+| Component | Version | Context | Official Docs / Source URL |
+| :-- | :-- | :-- | :-- |
+| SQLite CLI (Ubuntu APT) | `sqlite3` `3.46.1` | Ch 7 `.backup` & `PRAGMA integrity_check` | https://www.sqlite.org/changes.html |
+| Ubuntu APT Restic (avoided) | `restic` `0.18.1` | Ch 7.2 contrast vs. pinned `v0.20.0` release binary | https://packages.ubuntu.com/resolute/restic |
+| Valkey Patch Upgrade Target | `valkey/valkey:9.2.1-alpine` | Ch 8.1–8.3 upgrade and rollback walkthrough | https://valkey.io/documentation/ |
+| Docker Socket Proxy (optional) | `Tecnativa/docker-socket-proxy` `v0.6.0` | Ch 4.2 & Ch 11.3 HTTP-level socket filter option | https://github.com/Tecnativa/docker-socket-proxy/releases/tag/v0.6.0 |
+| Portainer CE (comparison) | `2.45.4` LTS | Ch 11.1 container UI comparison table | https://github.com/portainer/portainer/releases |
+| Arcane (comparison) | `v3.1.1` | Ch 11.1 container UI comparison table | https://github.com/getarcaneapp/arcane/releases |
+| Dockge (comparison) | `1.5.0` | Ch 11.1 container UI comparison table | https://github.com/louislam/dockge/releases |
 
 ## Chapter lab directories
 
