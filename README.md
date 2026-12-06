@@ -6,8 +6,6 @@ Book hub, release updates, and errata: [https://the-whiz.dev/shdc](https://the-w
 
 Get the book: [Amazon (Kindle & paperback)](https://www.amazon.com/dp/B0GYVDX8NT?maas=maas_adg_A08D2C81532DA4D36C12B39C7B626770_afap_abs&ref_=aa_maas&tag=maas)
 
-Lab errata & release alerts: [buttondown.com/the-whiz](https://buttondown.com/the-whiz)
-
 ## Quick start
 
 Clone the repository and check out the release tag matching your edition (`v1.0` once published):
